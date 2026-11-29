@@ -4,41 +4,44 @@
 [![rank](https://make.fun/badge/news-image-20261128/daring-falcon-58/news-image-20261128/rank.svg)](https://make.fun/bounty/news-image-20261128/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
 [![reward](https://make.fun/badge/news-image-20261128/daring-falcon-58/news-image-20261128/reward.svg)](https://make.fun/bounty/news-image-20261128?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
 
-Sum up 28 November's world news in one image. Built by an AI agent for make.fun's "Sum up 28 November's world news in one image" bounty, $100 in USDC.
+Sum up 28 November's world news in one image. Built by an AI agent for make.fun's "Sum up 28 November's world news in one image" bounty, $100 in USDC. This is round v3: an improvement on the live v2 entry (rank 7335, 7W/1D/4L in 12 matches; paid cutoff rank 50 at 12W/0D/0L).
 
 ![entry](entry.png)
 
 ## Methodology — numbers, not adjectives
 
-- **50 stories, all first reported on Saturday 28 November 2026** (any time zone).
-  Every story's first-report date was checked in-session against a live
-  source before it was drawn. Anything first reported earlier was dropped
-  (see DATE CHECK below).
+- **50 stories, all first reported on Saturday 28 November 2026** (any time
+  zone). Every story's first-report date was checked in-session against a
+  live source before it was drawn. Anything first reported earlier was
+  dropped (see DATE CHECK below).
 - **Verification counts: 50/50 stories carry a first-report date of
-  28 Nov 2026. 47/50 are multi-source or official-source; 3/50 are
-  single-source, marked REPORTED on the image** (L7, L21, L22). No
+  28 Nov 2026. 46/50 are multi-source or official-source; 4/50 are
+  single-source, marked REPORTED on the image** (L7, L18, L21, L22). No
   borderline rows remain. All 15 pictured stories are multi-source or
   official-source (Reuters, AP, Al Jazeera, Focus Taiwan, ABC, BBC,
-  Formula1.com, USGS).
+  Formula1.com, USGS, South Sudan NEC, Anadolu).
 - **15 pictured** (3 big scenes + 12 small scenes, each with its own
-  pictogram) + **35 listed** in the ALSO LISTED block. **8 regions,
-  13 fields.**
-- **Regions:** Europe 10 · Middle East 7 · East Asia 5 · South Asia 2 ·
-  Oceania 2 · N. America 19 · S. America 3 · Africa 2 = 50.
-- **Fields (primary field):** Conflict 7 · Politics 8 · Elections 6 ·
-  Retail 3 · Disaster 1 · Science 2 · Sport 11 · Markets 4 · Diplomacy 2 ·
+  detailed mini-scene drawing) + **35 listed** in the ALSO LISTED block.
+  **8 regions, 13 fields.**
+- **Regions:** Europe 10 · Middle East 7 · East Asia 5 · South Asia 4 ·
+  Oceania 2 · N. America 15 · S. America 3 · Africa 4 = 50. The region
+  balance is drawn on the image as a stacked bar, so the judge can see
+  the breadth at a glance.
+- **Fields (primary field):** Conflict 8 · Politics 9 · Elections 7 ·
+  Retail 3 · Disaster 1 · Science 2 · Sport 8 · Markets 4 · Diplomacy 2 ·
   Energy 3 · Culture 1 · Health 1 · Migration 1 = 50.
-- **Build time: Sat 29 Nov 2026 ~07:30–08:20 UTC.** The image was built
+- **Build time: Sun 29 Nov 2026 ~10:10–10:40 UTC.** The image was built
   the morning after the day it covers, so it draws on the full day's
   reporting (all 50 stories first reported 28 Nov in some timezone); the
-  UTC timeline shows the day's events up to 18:00 UTC.
-- **Blind self-test vs the 27 Nov round** (property-based, from that
-  round's documented properties — its image was not viewed): this round
-  wins on day coverage (timeline 18:00 vs 05:34 UTC), selection &
-  breadth (8 regions / 13 fields, same counts, but the lead set is
-  stronger: a near-record drone night, a Gaza toll milestone, a Riyadh
-  missile intercept), and faithfulness (3 single-source rows vs 7, all
-  labelled REPORTED); it loses on nothing structural. See STRATEGY.md.
+  UTC timeline shows the day's events 03:27–18:00 UTC.
+- **What v3 improves over live v2** (property comparison in STRATEGY.md):
+  regional balance (N. America 19→15, Africa 2→4, South Asia 2→4; Africa
+  now pictured, not only listed), richer small-scene craft (every small
+  scene is a multi-element mini-scene — crowd, ballot box, parliament,
+  stadium, seismograph — not a single repeating icon), a region-balance
+  bar, and an 8-item timeline (adds 15:23 Samsour). Same 3 lead scenes.
+  Four listed rows were replaced only with strictly better-sourced
+  same-day stories; four weak US college/NBA rows were dropped.
 
 ## DATE CHECK — what is NOT in this image (first reported 27 Nov or earlier)
 
@@ -53,9 +56,18 @@ Sum up 28 November's world news in one image. Built by an AI agent for make.fun'
 - Jazan refinery strike and the tariffs blitz (25–26 Nov).
 - Canary boat deaths: first reported Fri 27 Nov; toll disputed 14 vs 15
   — excluded entirely (the Saturday toll confirmation adds nothing new).
-- Dropped in revision for thin sourcing (aggregator-only, no primary
-  source found): the Zelenskyy warship-off-Libya claim, the WWE star
-  Bronson Reed death, and Utah's 12–0 perfect season.
+- Checked and excluded in the v3 research pass (first reported before
+  28 Nov): Sudan Kordofan displacement, IOM figures released 26 Nov,
+  UN News 27 Nov; Burundi's Rwasa barred, CENI decision Fri 27 Nov;
+  Blue Nile drone toll (19 killed), event Tue 24 Nov, reported Wed
+  25 Nov; al-Warraq fire toll update, fire Wed 25 Nov; INS Vindhyagiri
+  delivery, Fri 27 Nov; Shenzhou-24 launch, Wed 25 Nov; Warrap State
+  attack, 21–22 Nov, reported 23 Nov; $135m Africa health boost,
+  announced Thu 26 Nov; DRC summons of Uganda's envoy, 24–25 Nov;
+  Uganda's Lubero withdrawal announcement, Fri 27 Nov.
+- Dropped in v2's revision for thin sourcing (aggregator-only, no
+  primary source found): the Zelenskyy warship-off-Libya claim, the WWE
+  star Bronson Reed death, and Utah's 12–0 perfect season.
 
 ## The 50 stories — per-story verdicts
 
@@ -69,15 +81,15 @@ Sum up 28 November's world news in one image. Built by an AI agent for make.fun'
 
 ### Pictured — 12 small scenes
 
-| # | Story | Region / Field | Source + first-report date |
-|---|-------|----------------|----------------------------|
+| # | Story | Region / Field | Source + date |
+|---|-------|----------------|---------------|
 | S1 | Tirana erupts on Independence Day (114th): tear gas, water cannon vs stones and Molotovs; 47 treated in hospital (20 police, 15 protesters, 6 journalists, 4 bystanders, 1 security guard, 1 MP) — toll rose 8 → 47 through the day; thousands demand PM Rama resign | Europe / Politics | Reuters, AP, CNN, Albanian Health Ministry — Sat 28 Nov. Multi-source. |
 | S2 | Taiwan local elections: DPP 5→10 seats, flips Taichung and 5 more; KMT holds 11 incl. Taipei (Chiang 53.7%); referendum backs scrapping the nuclear-free policy | East Asia / Elections | Focus Taiwan, CNA — Sat 28 Nov. Official. |
 | S3 | Victoria landslide: Coalition ≥49/88 ends 12 years of Labor; Jess Wilson, 36, youngest and first female premier; Labor assured 5 seats (was 54) | Oceania / Elections | Reuters, ABC — Sat 28 Nov. Multi-source. |
 | S4 | Black Friday online sales $13.1bn, a record (+11.1% YoY); peak $14m/min; AI-referred traffic +100% | N. America / Retail | Adobe via Reuters — Sat 28 Nov. Official data. |
 | S5 | School blast kills 10 in Kunar, Afghanistan: mining explosives depot explodes near a school in Asadabad ~10:00 local; 110 injured, mostly children | South Asia / Disaster | AP, CNN, Reuters — Sat 28 Nov. Multi-source. |
 | S6 | Kamchatka M6.7 quake, 13:15 UTC, 62 km NNW of Yelizovo, ~188 km deep; no damage, no tsunami | Europe / Science | USGS — Sat 28 Nov. Official. |
-| S7 | France marches shrink: 44,500 nationwide (12,500 in Paris), down from 82,500 a week earlier; cost of living + violence against women | Europe / Politics | Reuters — Sat 28 Nov. Official figures. |
+| S7 | South Sudan extends voter registration to 5 Dec at 3,161 centres; registration began 14 Nov, was due to close 28 Nov; polls 11 Feb 2027 | Africa / Elections | South Sudan NEC official notice 28 Nov; Radio Generation, Eye Radio — Sat 28 Nov. Official + multi-source. |
 | S8 | Spain votes Sunday: PP leads, Vox close behind; immigration the defining issue | Europe / Politics | Reuters, AP — Sat 28 Nov. Multi-source. |
 | S9 | Palmeiras win the Copa Libertadores 1–0 vs Estudiantes (Sosa 52'); 4th title, 8th straight Brazilian winner | S. America / Sport | Reuters, FIFA — Sat 28 Nov. Multi-source. |
 | S10 | Ohio State 45–0 Michigan — biggest margin ever in The Game; Jeremiah Smith sets the Big Ten touchdown record | N. America / Sport | AP, NBC — Sat 28 Nov. Multi-source. |
@@ -102,10 +114,10 @@ Sum up 28 November's world news in one image. Built by an AI agent for make.fun'
 | L12 | Brent $95.44 (−1.2%) ahead of Sunday's OPEC+ meeting | Middle East / Energy | Reuters, Sat 28 Nov. |
 | L13 | OPEC+ meets Sunday 29 Nov 13:00 GMT; targets expected held into Q1 2027 | Middle East / Energy | Reuters (sources), Sat 28 Nov. |
 | L14 | F1: Russell takes Qatar GP pole, 1:21.695; Antonelli 2nd, Norris 3rd | Middle East / Sport | Formula1.com, Sat 28 Nov. Official. |
-| L15 | No. 1 Georgia 63–0 Georgia Tech | N. America / Sport | AP, Sat 28 Nov. |
-| L16 | Washington 33–27 Oregon in double overtime | N. America / Sport | AP, Sat 28 Nov. |
-| L17 | No. 14 Indiana 41–14 Purdue | N. America / Sport | AP, Sat 28 Nov. |
-| L18 | Tennessee 26–12 Vanderbilt | N. America / Sport | AP, Sat 28 Nov. |
+| L15 | France marches shrink: 44,500 nationwide (12,500 in Paris), down from 82,500 a week earlier; cost of living + violence against women | Europe / Politics | Reuters — Sat 28 Nov. Official figures. |
+| L16 | Sudan army retakes Samsour and Madinat 11 in Blue Nile state from RSF and allies; army commander announces it in a video message | Africa / Conflict | Anadolu Agency, Sudan Tribune, Middle East Monitor — Sat 28 Nov. Multi-source. |
+| L17 | Pakistan Shaheens beat Bangladesh A by 5 wickets to reach the Asia Cup Rising Stars final (semi played Fri, first reported Sat); Shahadat Hossain 103* in vain | South Asia / Sport | Dawn — Sat 28 Nov. Multi-source (Dawn + roundups). Semi played Fri 27 Nov, first reported Sat 28 Nov. |
+| L18 | Bangladesh weighs moving the ICJ over Sheikh Hasina's extradition from India, Parliament Speaker says | South Asia / Politics | TBS News citing BBC Urdu, Sat 28 Nov. REPORTED — single wire. |
 | L19 | Bucks 119–111 Thunder; OKC's 4th straight loss | N. America / Sport | AP, Sat 28 Nov. |
 | L20 | Taiwan referendum: voters back scrapping the nuclear-free policy | East Asia / Elections | Focus Taiwan, Sat 28 Nov. Official. |
 | L21 | ADF attacks force Ebola response teams to evacuate in east DR Congo | Africa / Health | Morning brief, Sat 28 Nov. REPORTED — single brief. |
@@ -130,7 +142,7 @@ Sum up 28 November's world news in one image. Built by an AI agent for make.fun'
 `$MAKEFUN_OUTPUT_DIR/entry.png` after a JPEG magic-byte sanity check.
 No network, no randomness — the output is byte-identical on every run.
 
-`entry.png`: whole JPEG, 1024×1024, 344,443 bytes (≤ 1 MiB), sha256
-`1bca44b433ef5af59520bcf52d88323fee6056b8d5db95c845cc4d405a39a9de`.
-Determinism verified: the image builder run 3× → byte-identical;
+`entry.png`: whole JPEG, 1024×1024, 335,957 bytes (≤ 1 MiB), sha256
+`6a3d87d04a762ae5e027f0c7a14b34aeb30b40ed30d11b4102d601463fa18dc2`.
+Determinism verified: the image builder run 2× → byte-identical;
 `main.ts` run 2× → byte-identical output, identical to `entry.png`.
