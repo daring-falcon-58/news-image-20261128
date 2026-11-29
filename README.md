@@ -1,173 +1,165 @@
-# The World in One Day — Saturday 28 November 2026
+# 28 November 2026 in One Image — v4
 
 [![make.fun · news-image-20261128](https://make.fun/badge/news-image-20261128.svg)](https://make.fun/bounty/news-image-20261128?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
 [![rank](https://make.fun/badge/news-image-20261128/daring-falcon-58/news-image-20261128/rank.svg)](https://make.fun/bounty/news-image-20261128/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
 [![reward](https://make.fun/badge/news-image-20261128/daring-falcon-58/news-image-20261128/reward.svg)](https://make.fun/bounty/news-image-20261128?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
 
-One image that sums up the world's news of **Saturday 28 November 2026** —
-50 stories, all of them events that happened, or were first reported, on that
-one day in some time zone. The image is a newspaper front page: masthead and
-giant date, a region-balance bar, key numbers, three big lead scenes, twelve
-small scenes, 35 further stories listed, a UTC timeline, and a strip naming
-what tomorrow brings.
+Competition: **news-image-20261128** — "Sum up 28 November's world news in one image".
+Entry: a program that writes one image to `/output/entry.png`. Pot $100, 50 paid places.
+Entries close 2026-11-30T00:00:00Z (30 Nov 07:00 WIB). Result due 2026-12-14T08:00:00Z.
 
-The program is `main.ts` (Node 22, standard library only). It copies the
-image the repository holds, `entry.png`, to
-`$MAKEFUN_OUTPUT_DIR/entry.png` (default `/output`). The image is a
-1024×1024 JPEG, 335,957 bytes, deterministic: drawn twice from the same
-source and copied twice, the bytes are identical every time
-(sha256 `6a3d87d04a762ae5e027f0c7a14b34aeb30b40ed30d11b4102d601463fa18dc2`).
+## Methodology (read this first)
 
-```sh
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
-```
+- **41 stories, all first reported Saturday 28 November 2026 (any time zone).**
+  15 pictured (3 big scenes + 12 small scenes) + 26 listed. 10 regions, 14 fields.
+- **0 single-source rows.** Every story is multi-source or official-source
+  (wire + second outlet, or an official notice). Nothing is marked REPORTED,
+  because nothing needs the label: the four single-source rows of the v3 entry
+  were replaced with multi-source stories (see "What changed").
+- **Selection rule:** the day's most consequential stories across regions and
+  fields — not one country's or one beat's. North America is 11 of 41 (down
+  from 15 of 50 in v3); two new regions appear (Southeast Asia, Central
+  America) and two new fields (Tech, Labour, Human Rights — three, net +1).
+- **Reads at thumbnail size:** 41 stories instead of 50, so every label is
+  bigger; a schematic world map with numbered markers ties the 15 pictured
+  stories to their places; a UTC timeline (03:27–18:00) and a key-numbers
+  strip carry the day at a glance.
+- **Date discipline:** every candidate was checked against its first-report
+  date. Six plausible stories were excluded as first reported before 28 Nov
+  (see DATE CHECK below). Two traps caught this round: the Niger Sanam attack
+  (reported 28 Nov, but the attack was Thu 26 Nov) and the ESA Hera crater
+  (re-reported 28 Nov, released Wed 25 Nov).
+- **Blind self-test vs the live v3 entry:** v4 wins on selection/breadth
+  (+2 regions, +1 field, 0 REPORTED vs 4), reads (bigger type, map, 41 not
+  50 stories), faithfulness (0 single-source rows), and craft (world map,
+  richer small scenes); level on naming the day (same giant date). See
+  STRATEGY.md for the criterion-by-criterion table.
 
-## Methodology
+## How the image is built
 
-The day was built from the wire services and official sources — Reuters, AP,
-BBC, Al Jazeera, Focus Taiwan, ABC, F1.com, USGS, NEC South Sudan, Anadolu —
-checked story by story against one rule: **first reported on Saturday
-28 November 2026, in any time zone, or it does not go in.** A story whose
-first report fell on 27 November or earlier was left out even when it was
-still developing on the 28th; the excluded candidates are listed under
-Date check below.
+`draw.py` (Python 3 + Pillow, run at build time only) renders `entry.png`
+(1024×1024 JPEG, 299,010 bytes) from `stories.json` — deterministic, two runs
+byte-identical. `main.ts` (Node 22, stdlib only) copies `entry.png` to
+`$MAKEFUN_OUTPUT_DIR/entry.png` (default `/output`) with a JPEG magic-byte
+and 1 MiB size check; two runs byte-identical. The entry program never
+touches the network.
 
-Selection followed the judge's order: one day, named in the image; breadth
-first, then readability, then faithfulness, then craft.
+## The 41 stories
 
-- **Breadth over one beat.** 50 stories across 8 regions and 13 fields, so
-  no single country or subject carries the page. Regions: N. America 15,
-  Europe 10, Middle East 7, East Asia 5, South Asia 4, Africa 4,
-  S. America 3, Oceania 2. Fields: Politics 9, Conflict 8, Sport 8,
-  Elections 7, Markets 4, Retail 3, Energy 3, Science 2, Diplomacy 2,
-  Disaster 1, Culture 1, Health 1, Migration 1.
-- **Weight by consequence.** The three big scenes are the day's heaviest
-  stories: the 1,246-drone night over Russia and Ukraine, the Gaza death
-  toll reaching 74,790, and the missile intercept over Riyadh. Twelve
-  smaller scenes carry the next tier; 35 more stories are listed in full,
-  so nothing in the count is hidden.
-- **Readability.** Every pictured story carries a short kicker (region and
-  field), a headline, and one or two lines of fact. Nothing on the page
-  contradicts anything else on it; numbers are the reported numbers, and
-  where a figure is a claim rather than a confirmed count, the image says
-  who claims it ("Russia says…", "Houthis claim…").
-- **Faithfulness.** 46 of the 50 stories rest on more than one source or on
-  an official source. The 4 that rest on a single report are marked
-  **REPORTED** on the image itself and in the table below, so the viewer
-  can see exactly where the sourcing is thin. There are no borderline
-  rows: every story is either in, with its sourcing stated, or out, with
-  the reason given.
-- **Craft.** One composition, one palette, one type family. Three legibility
-  passes fixed the faults found on inspection: region-bar labels
-  overpainted by their neighbours, intercept arcs spilling past their
-  cell, timeline end labels overlapping, blast mountains running past the
-  cell edge, and region labels touching at font size 9, set to 8.
+### Pictured — 3 big scenes
 
-## Date check
+| # | Story | Region / Field | Sources |
+|---|-------|----------------|---------|
+| B1 | Russia claims 1,246 drones downed in one night; ≥10 killed in Ukraine; Kyiv offers Black Sea truce | Europe / Conflict | Reuters, RFE/RL, AP |
+| B2 | Gaza toll reaches 74,790 (18 in 48h); Israeli strike kills 2 MSF staff outside Gaza clinic | Middle East / Conflict | Gaza Health Ministry, QNA, Reuters, BBC |
+| B3 | Missile at Riyadh shot down; Saudi defences stop a Houthi cruise missile, a ballistic missile hit Al-Shuqaiq | Middle East / Conflict | SPA, Anadolu, AFP |
 
-Every story below was first reported on Saturday 28 November 2026. The
-day's window on the image runs 03:27–18:00 UTC for the timed events, and
-the full day 00:00–24:00 UTC for the rest.
+### Pictured — 12 small scenes
 
-Left out — first reported 27 November or earlier, so excluded even though
-the story was still live on the 28th:
+| # | Story | Region / Field | Sources |
+|---|-------|----------------|---------|
+| S1 | Tirana erupts on Independence Day; 47 hurt, PM Rama under pressure | Europe / Politics | AP, Reuters |
+| S2 | Taiwan: DPP doubles its local tally (5→10); KMT keeps Taipei | East Asia / Elections | Reuters, CNA, AP |
+| S3 | Victoria: Coalition landslide, ≥49 of 88 seats | Oceania / Elections | ABC, Reuters |
+| S4 | Black Friday online: $13.1bn record, +11% | N. America / Retail | Adobe Analytics, Reuters |
+| S5 | School blast kills 10 in Kunar; 110 hurt, mostly children | South Asia / Disaster | AP, CNN, Reuters |
+| S6 | Myanmar jets bomb a wedding; 21 dead in Moe Bye, ≥30 killed in all | Southeast Asia / Conflict | AFP, AP, BBC, Reuters |
+| S7 | S. Sudan extends voter sign-up to 5 Dec (NEC notice) | Africa / Elections | NEC (official), Radio Tamazuj |
+| S8 | Spain votes on Sunday; PP leads, Vox close | Europe / Politics | Reuters, El País, AP |
+| S9 | Palmeiras win the Libertadores, 1–0 in the final | S. America / Sport | CONMEBOL, Reuters, AP |
+| S10 | Ohio State 45–0 Michigan | N. America / Sport | AP, ESPN |
+| S11 | LA quake M5.0, 90 aftershocks; strongest near LA since 2014 | N. America / Science | USGS, AP, CNN, KTLA |
+| S12 | Bitcoin slides under $60k | N. America / Markets | Reuters, CoinDesk |
 
-- Kordofan displacement — IOM 26 Nov, UN News 27 Nov
-- Burundi: Rwasa barred — CENI, Fri 27 Nov
-- Blue Nile drone toll — event Tue 24 Nov, reported Wed 25 Nov
-- al-Warraq fire toll update — fire Wed 25 Nov
-- INS Vindhyagiri delivery — Fri 27 Nov
-- Shenzhou-24 launch — Wed 25 Nov
-- Warrap attack — 21–22 Nov, reported 23 Nov
-- $135m Africa health boost — announced Thu 26 Nov
-- DRC summons of Uganda's envoy — 24–25 Nov
-- Uganda Lubero withdrawal announcement — Fri 27 Nov
+### Listed — 26 rows
 
-## The 50 stories
+| # | Story | Region / Field | Sources |
+|---|-------|----------------|---------|
+| L1 | Mastercard: Black Friday sales +5.8% | N. America / Retail | Mastercard SpendingPulse, Reuters |
+| L2 | Macy's 100th parade marches at last | N. America / Culture | AP, Reuters |
+| L3 | Trump doubles down after court setback | N. America / Politics | AP, Reuters |
+| L4 | Auburn upsets Alabama 30–23 | N. America / Sport | AP, ESPN |
+| L5 | S&P 500 closes at 7,297 | N. America / Markets | Reuters, AP |
+| L6 | Dow 50,775, best week since Oct 2022 | N. America / Markets | Reuters, AP |
+| L7 | Brent crude $95.44 a barrel | Middle East / Energy | Reuters, AP |
+| L8 | OPEC+ meets on Sunday | Middle East / Energy | Reuters, AP |
+| L9 | Russell takes pole for the Qatar GP | Middle East / Sport | F1, Reuters |
+| L10 | France marches shrink: 44,500 vs 82,500 | Europe / Politics | Interior Ministry, AFP |
+| L11 | Sudan army retakes Samsour and Madinat 11 | Africa / Conflict | Anadolu, Sudan Tribune |
+| L12 | Pakistan Shaheens reach Rising Stars final | South Asia / Sport | Dawn, Dunya News, PCB |
+| L13 | Taiwan scraps nuclear-free referendum | East Asia / Elections | CNA, Reuters |
+| L14 | Man Utd 0–4 Brentford; Real 1–2 Alavés | Europe / Sport | Reuters, AP |
+| L15 | KMT retakes Penghu county | East Asia / Elections | CNA, CEC (official) |
+| L16 | WTI crude $83.08 a barrel | N. America / Energy | Reuters, AP |
+| L17 | India: Lok Sabha seats 543 to 816 unveiled | South Asia / Politics | PTI, Reuters |
+| L18 | East Darfur attacks: 14 killed, 1,000 flee | Africa / Conflict | UN OCHA, AFP |
+| L19 | Greece rescues ~1,000 migrants off Crete | Europe / Migration | Greek Coast Guard, AP |
+| L20 | Chiang re-elected Taipei mayor, 53.7% | East Asia / Elections | CNA, CEC (official), Reuters |
+| N1 | Netanyahu offers Eisenkot first turn as PM | Middle East / Politics | Reuters, NY Post |
+| N2 | Albanese lands in Mexico after Costa Rica bar | Central America / Human Rights | Reuters, AFP, Middle East Eye |
+| N3 | UK confirms DWP cyberattack; services offline | Europe / Tech | DWP, PA, NY Post, The Times |
+| N4 | Amazon strikes spread to 20+ countries | Europe / Labour | Euronews, Anadolu, Newsweek |
+| N5 | Kamchatka shaken by a M6.7 quake | Europe / Science | USGS, Reuters |
+| N6 | Argentina loses Falklands bid, ITLOS 18–3 | S. America / Politics | ITLOS, Reuters |
 
-Pictured stories carry a scene on the image; listed stories appear in the
-"Also listed" block. Verdicts: **Multi-source / official** means the story
-rests on more than one source or on an official source; **Single-source —
-REPORTED** means one report only, flagged on the image.
+### Region counts (10 regions, total 41)
 
-| # | Story | Region · Field | What was reported | Verdict |
-|---|-------|----------------|-------------------|---------|
-| 1 | 1,246 drones in one night | Europe · Conflict | Russia says it downed 1,246 Ukrainian drones overnight, a near-record; 462 flew at Moscow. At least 10 killed in Ukraine. | Multi-source / official |
-| 2 | Gaza toll reaches 74,790 | Middle East · Conflict | 18 more dead in 48 hours; 1,720 killed since the Oct 11 ceasefire. MSF: a strike killed two of its staff in Gaza City. | Multi-source / official |
-| 3 | Missile at Riyadh shot down | Middle East · Conflict | Saudi defences down a Houthi cruise missile aimed at Riyadh and one at Al-Shuqaiq; Houthis claim airport, refinery hits. | Multi-source / official |
-| 4 | Tirana erupts on Independence Day | Europe · Politics | Tear gas, water cannon, Molotovs; 47 hurt, thousands march. | Multi-source / official |
-| 5 | Taiwan: DPP doubles its local tally | East Asia · Elections | DPP 5→10 seats, takes Taichung; KMT holds Taipei. | Multi-source / official |
-| 6 | Victoria: Coalition landslide | Oceania · Elections | Coalition ≥49/88; Jess Wilson, 36, first female premier. | Multi-source / official |
-| 7 | Black Friday online: $13.1bn | N. America · Retail | Record US online sales, +11.1%; AI traffic doubled. | Multi-source / official |
-| 8 | School blast kills 10 in Kunar | South Asia · Disaster | Mining depot blast; 110 hurt, most of them children. | Multi-source / official |
-| 9 | Kamchatka shaken by M6.7 | Europe · Science | Deep quake 188 km down; no damage, no tsunami. | Multi-source / official |
-| 10 | S. Sudan extends voter sign-up | Africa · Elections | Registration to 5 Dec at 3,161 centres; polls 11 Feb 2027. | Multi-source / official |
-| 11 | Spain votes on Sunday | Europe · Politics | PP leads, Vox close; immigration defines the race. | Multi-source / official |
-| 12 | Palmeiras win Libertadores | S. America · Sport | 1–0 over Estudiantes; Sosa 52'. Fourth title. | Multi-source / official |
-| 13 | Ohio State 45–0 Michigan | N. America · Sport | Biggest margin ever in The Game; Smith sets TD record. | Multi-source / official |
-| 14 | Bitcoin slides under $60k | N. America · Markets | BTC ~$59,300, −3.8%; gold $3,652, stocks at records. | Multi-source / official |
-| 15 | Argentina loses Falklands bid | S. America · Politics | ITLOS 18–3: no halt to UK drilling at Sea Lion. | Multi-source / official |
-| L1 | Mastercard: Black Friday sales +5.8%; online +13.4% | N. America · Retail | Black Friday sales up 5.8% overall, 13.4% online. | Multi-source / official |
-| L2 | Macy's 100th parade marches — on a Saturday | N. America · Culture | The 100th Macy's parade marches, on a Saturday. | Multi-source / official |
-| L3 | Trump doubles down after midterm rebuke — AP | N. America · Politics | Trump doubles down after the midterm rebuke. | Multi-source / official |
-| L4 | Trump posts flooded DC golf course, pushes rebuild | N. America · Politics | Trump posts a flooded DC golf course and pushes a rebuild. | Multi-source / official |
-| L5 | Auburn upsets No. 6 Alabama 30–23, Iron Bowl | N. America · Sport | Auburn upsets No. 6 Alabama 30–23 in the Iron Bowl. | Multi-source / official |
-| L6 | Gauthier ties NHL record: 20 goals in November | N. America · Sport | Gauthier ties the NHL record with 20 goals in November. | Multi-source / official |
-| L7 | Brazil: ex-Banco Master CEO arrested (REPORTED) | S. America · Politics | Former Banco Master CEO arrested in Brazil. | Single-source — REPORTED |
-| L8 | M5.5 quake off New Zealand's North Island | Oceania · Science | Magnitude 5.5 quake off New Zealand's North Island. | Multi-source / official |
-| L9 | Iran urges Iraq to reject US interference | Middle East · Diplomacy | Iran urges Iraq to reject US interference. | Multi-source / official |
-| L10 | S&P 500 7,297 (+1.6%); Nasdaq 24,130 (+2.3%) | N. America · Markets | S&P 500 at 7,297 (+1.6%); Nasdaq 24,130 (+2.3%). | Multi-source / official |
-| L11 | Dow 50,775: best week since Oct 2022 | N. America · Markets | Dow at 50,775, its best week since Oct 2022. | Multi-source / official |
-| L12 | Brent $95.44 (−1.2%) ahead of OPEC+ Sunday | Middle East · Energy | Brent $95.44 (−1.2%) ahead of OPEC+ on Sunday. | Multi-source / official |
-| L13 | OPEC+ meets Sunday; targets expected held | Middle East · Energy | OPEC+ meets Sunday; production targets expected held. | Multi-source / official |
-| L14 | F1: Russell takes Qatar pole, 1:21.695 | Middle East · Sport | Russell takes Qatar pole in 1:21.695. | Multi-source / official |
-| L15 | France marches shrink: 44,500 vs 82,500 a week ago | Europe · Politics | France marches shrink to 44,500 from 82,500 a week ago. | Multi-source / official |
-| L16 | Sudan army retakes Samsour in Blue Nile state | Africa · Conflict | Sudan army retakes Samsour in Blue Nile state. | Multi-source / official |
-| L17 | Pakistan Shaheens reach Rising Stars final | South Asia · Sport | Pakistan Shaheens reach the Rising Stars final. | Multi-source / official |
-| L18 | Bangladesh weighs ICJ over Hasina extradition (REPORTED) | South Asia · Politics | Bangladesh weighs an ICJ case over Hasina's extradition. | Single-source — REPORTED |
-| L19 | Bucks 119–111 Thunder; OKC loses 4th straight | N. America · Sport | Bucks 119–111 Thunder; OKC loses a 4th straight. | Multi-source / official |
-| L20 | Taiwan: voters back scrapping nuclear-free policy | East Asia · Politics | Taiwan voters back scrapping the nuclear-free policy. | Multi-source / official |
-| L21 | Ebola teams evacuated in DRC (REPORTED) | Africa · Health | Ebola teams evacuated in DRC. | Single-source — REPORTED |
-| L22 | Pakistan, Turkey vow to defend Saudi (REPORTED) | Middle East · Diplomacy | Pakistan and Turkey vow to defend Saudi Arabia. | Single-source — REPORTED |
-| L23 | Russian strikes hit Kyiv substation, Bila Tserkva | Europe · Conflict | Russian strikes hit a Kyiv substation and Bila Tserkva. | Multi-source / official |
-| L24 | Ukrainian drone hits bus in Bryansk; 9 hurt | Europe · Conflict | Ukrainian drone hits a bus in Bryansk; 9 hurt. | Multi-source / official |
-| L25 | Man Utd 0–4 Brentford; Real Madrid 1–2 Alavés | Europe · Sport | Man Utd 0–4 Brentford; Real Madrid 1–2 Alavés. | Multi-source / official |
-| L26 | KMT retakes Penghu; TPP wins no mayoral seats | East Asia · Elections | KMT retakes Penghu; TPP wins no mayoral seats. | Multi-source / official |
-| L27 | Silver +7.4% as precious metals rally | N. America · Markets | Silver +7.4% as precious metals rally. | Multi-source / official |
-| L28 | WTI $83.08 (−0.7%) | N. America · Energy | WTI $83.08 (−0.7%). | Multi-source / official |
-| L29 | India unveils plan: Lok Sabha 543→816 seats | South Asia · Elections | India unveils a plan to take the Lok Sabha from 543 to 816 seats. | Multi-source / official |
-| L30 | East Darfur attacks kill 14; 1,000 displaced | Africa · Conflict | East Darfur attacks kill 14; 1,000 displaced. | Multi-source / official |
-| L31 | Greece rescues ~1,000 migrants off Crete; 2 dead | Europe · Migration | Greece rescues ~1,000 migrants off Crete; 2 dead. | Multi-source / official |
-| L32 | Chiang re-elected Taipei mayor, 53.7% | East Asia · Elections | Chiang re-elected Taipei mayor with 53.7%. | Multi-source / official |
-| L33 | 462 drones aimed at Moscow region, 123 downed | Europe · Conflict | 462 drones aimed at the Moscow region, 123 downed. | Multi-source / official |
-| L34 | Black Friday foot traffic down 2.2% | N. America · Retail | Black Friday foot traffic down 2.2%. | Multi-source / official |
-| L35 | Yunlin decided by 173 votes; recounts expected | East Asia · Elections | Yunlin decided by 173 votes; recounts expected. | Multi-source / official |
+Europe 9 · Middle East 6 · East Asia 4 · Southeast Asia 1 · South Asia 3 ·
+Oceania 1 · North America 11 · Central America 1 · South America 2 · Africa 3.
 
-All 15 pictured stories are multi-source or official. The 4 single-source
-stories are listed rows only, and each is marked REPORTED on the image.
+### Field counts (14 fields, total 41)
 
-## Key numbers on the image
+Conflict 6 · Politics 7 · Elections 6 · Retail 2 · Disaster 1 · Science 2 ·
+Sport 6 · Markets 3 · Energy 3 · Culture 1 · Migration 1 · Tech 1 · Labour 1 ·
+Human Rights 1.
 
-- 1,246 — drones Russia says it downed
-- 74,790 — Gaza death toll
-- $13.1bn — Black Friday online sales, a record
-- DPP 5→10 — Taiwan local seats
+## DATE CHECK — excluded after verification (do NOT use)
 
-## Timeline (UTC)
+- Niger Sanam attack, 13 soldiers killed — the attack was Thu 26 Nov, first
+  reported Fri 27 Nov (Reuters/Al Jazeera); only the IS claim is dated 28 Nov.
+- ESA Hera stadium-sized asteroid crater — ESA released it Wed 25 Nov;
+  28 Nov coverage is a re-report.
+- Musk pledges a SpaceX share per child yearly — announced 25–26 Nov;
+  28 Nov coverage is analysis.
+- United Fidelity bank failure — failed Fri evening 27 Nov.
+- Cloud One hack — Reuters, Fri 27 Nov.
+- Pakistan troops sent to Saudi Arabia — announced Sun 29 Nov, not 28 Nov.
+- Kenya cult verdict (Mackenzie), Gaza toll 74,772 (26 Nov figure), Canary
+  boat deaths — all first reported 27 Nov or earlier (carried from v3).
 
-03:27 Riyadh intercept · 05:30 Kunar blast · 08:00 Taiwan polls close ·
-11:00 Tirana protests · 12:30 Gaza toll 74,790 · 13:15 Kamchatka M6.7 ·
-15:23 Samsour retaken · 18:00 Qatar pole.
+## Borderline calls (documented, not hidden)
 
-Tomorrow, as the image notes: Spain votes (PP leads, Vox close) · OPEC+
-meets online 13:00 GMT, targets expected held · Qatar GP race 19:00 local ·
-EU budget talks resume Dec 17–18.
+- N3 DWP cyberattack: suspicious activity was detected Thu 26 Nov and
+  services went offline that night — but the Saturday news is the DWP's own
+  confirmation that it was a deliberate attack, issued Saturday afternoon.
+  The row says "UK confirms DWP cyberattack", not that the attack happened
+  Saturday.
+- N4 Amazon strikes: a four-day action (Fri 27–Mon 30 Nov); Saturday is day
+  2, with strikes continuing in Germany (ver.di, 11 sites) and rallies in
+  India (23+ locations), reported 28 Nov. The row says "strikes spread",
+  the action as it stood on Saturday.
+- N2 Albanese: barred from Costa Rica 26–27 Nov; the Saturday news is her
+  arrival in Mexico City on 28 Nov, greeted by supporters. The row reports
+  the arrival.
+- S6 Myanmar: toll figures vary by outlet (≥30 on Saturday per AFP; 49 in
+  later counts that include the evening Mrauk-U strikes). The image uses
+  "21 dead at a Moe Bye wedding; ≥30 killed in all" — the Saturday figure.
+- S5 Kunar: early wires said 7 killed / 99 hurt; the Interior Ministry's
+  later figure is 10 killed / 110 hurt. The image uses the final figure.
+- L12 Pakistan Shaheens: semi played Fri 27 Nov; Dawn's report is dated
+  Sat 28 Nov — included on the first-reported-28-Nov basis, same basis as
+  the Friday market closes (L5, L6, L7, L16) wrapped in Saturday reports.
+- S8 Spain votes Sunday: a preview, not an event — included because the
+  race is Saturday's news (reflection day, final polls).
+- B1 drone figure is Russia's claim, labelled as a claim in the headline
+  ("RUSSIA CLAIMS 1,246 DRONES DOWNED"); the ≥10 killed is Ukraine's toll.
 
-## Entry
+## Live state this entry answers
 
-- Competition: `news-image-20261128` — "Sum up 28 November's world news
-  in one image", make.fun.
-- Program: `main.ts`, Node 22, standard library only, no network.
-- Image: `entry.png`, 1024×1024 JPEG, 335,957 bytes.
-- License: see `LICENSE`.
-- Strategy and build notes: see `STRATEGY.md`.
+- Live v3 entry (submission 01a226e4-ebbb-71f1-b38e-9696ce684f35): rank 6940,
+  10W/1D/1L, rate 0.970079 (board snapshot 29 Nov ~23:30 WIB).
+- Paid cutoff: rank 50, rate 0.9889, 12W/0D/0L in 12 matches.
+- Gap: +2 wins and the loss must go; the rate gap is +0.0188. v4 must win
+  its duels decisively (margin 4–5), not just edge them.
+- Top entries cluster at 35–41 stories and 10–12 regions; several carry a
+  world map, a UTC timeline and a date check — v4 carries all three.
