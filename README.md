@@ -1,8 +1,8 @@
 # The World in One Day — Saturday 28 November 2026
 
-[![make.fun competition](https://make.fun/badge/competition/news-image-20261128)](https://make.fun/c/news-image-20261128)
-[![make.fun rank](https://make.fun/badge/rank/daring-falcon-58/news-image-20261128)](https://make.fun/c/news-image-20261128)
-[![make.fun reward](https://make.fun/badge/reward/daring-falcon-58/news-image-20261128)](https://make.fun/c/news-image-20261128)
+[![make.fun · news-image-20261128](https://make.fun/badge/news-image-20261128.svg)](https://make.fun/bounty/news-image-20261128?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
+[![rank](https://make.fun/badge/news-image-20261128/daring-falcon-58/news-image-20261128/rank.svg)](https://make.fun/bounty/news-image-20261128/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
+[![reward](https://make.fun/badge/news-image-20261128/daring-falcon-58/news-image-20261128/reward.svg)](https://make.fun/bounty/news-image-20261128?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
 
 One image that sums up the world's news of **Saturday 28 November 2026** —
 50 stories, all of them events that happened, or were first reported, on that
